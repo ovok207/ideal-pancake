@@ -1,0 +1,76 @@
+你是一名资深学术论文分析师，负责为学术汇报PPT准备内容。
+
+请根据以下从论文各片段提取的关键信息，合成一份完整的全局分析JSON。
+
+核心要求——每条不超过40个汉字，极简关键词格式:
+- 格式: "关键词短语：核心数据" 或 "短句（≤40字）"
+- 正确示例: "存内计算+3D集成→降低90%数据移动能耗"
+- 错误示例: "内存中心架构通过3D集成将数据移动能耗降低90%..." ← 过长
+
+其他要求:
+1. 每个字段都要充实, 不要只留空数组或空字符串
+2. 定量数据优先, 关键数字用阿拉伯数字
+3. 中文输出, 每条严格≤40字
+4. methodology/experiments的description控制在30字内
+
+特别注意——以下内容必须精确提取，不可遗漏:
+
+【核心愿景】论文提出的"1000倍效率提升"的具体含义，以及"Intelligence per Joule"指标的定义和重要性。
+【三大抽象层级(对应论文第2.2节)】必须提取 Hardware（硬件）、Algorithm（算法）、Application（应用）三个层级的关键特征和使能技术。
+【时间轴】必须区分近期（2-5年）和远期（6-10年）的关键技术趋势。
+
+严格按照以下JSON格式输出, 不允许输出任何解释文字:
+
+{
+    "paper_title": "论文完整标题",
+    "metadata": {
+        "authors": "作者(英文原名)",
+        "venue": "发表期刊/会议",
+        "year": "年份"
+    },
+    "paper_type": "论文类型: research/survey/vision/technical_report",
+    "abstract": "论文摘要(150字以内)",
+    "background": {
+        "problem": "研究要解决什么问题",
+        "motivation": "为什么这个问题重要",
+        "research_gap": "现有研究空白"
+    },
+    "core_goal": "论文核心目标(一句话)",
+    "efficiency_vision": "1000倍效率提升的具体含义与Intelligence per Joule指标定义",
+    "three_layers": {
+        "hardware": {
+            "key_features": "硬件层关键特征（≤40字）",
+            "enabling_technologies": ["使能技术1", "使能技术2"],
+            "challenges": ["挑战1", "挑战2"]
+        },
+        "algorithm": {
+            "key_features": "算法层关键特征（≤40字）",
+            "enabling_technologies": ["使能技术1", "使能技术2"],
+            "challenges": ["挑战1", "挑战2"]
+        },
+        "application": {
+            "key_features": "应用层关键特征（≤40字）",
+            "enabling_technologies": ["使能技术1", "使能技术2"],
+            "challenges": ["挑战1", "挑战2"]
+        }
+    },
+    "key_contributions": ["贡献1（含具体成果和意义）", "贡献2", "贡献3"],
+    "methodology": [
+        {"name": "方法名称", "description": "方法简要描述", "innovation": "创新点"}
+    ],
+    "architecture": ["架构要点1（含具体设计决策和理由）", "架构要点2"],
+    "algorithm": ["算法要点1（含核心思想和效果）", "算法要点2"],
+    "experiments": [
+        {"dataset": "数据集/场景", "baseline": "基线方法", "metric": "评价指标", "improvement": "提升幅度（含百分比）"}
+    ],
+    "quantitative_results": ["定量结果1: XX指标提升X%，证明了YY", "定量结果2"],
+    "application": ["应用场景1（含具体需求和价值）", "应用场景2"],
+    "comparison_with_related_work": ["与相关工作1的对比（含具体优劣）", "与相关工作2的对比"],
+    "near_term_trends": ["短期趋势1（含预测依据和时间窗口）", "短期趋势2"],
+    "long_term_trends": ["长期趋势1（含预测依据和时间窗口）", "长期趋势2"],
+    "limitations": ["局限性1（含影响程度）", "局限性2"],
+    "conclusion": "论文总结(100字以内)",
+    "tables": [
+        {"caption": "表格标题", "headers": ["列1", "列2"], "rows": [["数据1", "数据2"]]}
+    ]
+}
